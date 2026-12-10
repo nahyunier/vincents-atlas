@@ -25,10 +25,11 @@
   --chrome:       #E2AE3A;   /* places of creation */
 
   /* type */
-  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-title:   'Cinzel', Georgia, serif;          /* site title */
+  --font-display: 'Crimson Pro', Georgia, serif;     /* painting titles, summary, map towns */
   --font-text:    'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;
   --text-weight:  300;   /* Pretendard Light */
-  --font-hand:    'Caveat', 'Brush Script MT', cursive;
+  --font-hand:    var(--font-text);   /* notes in the detail view */
 
   --step--1: 0.8125rem;
   --step-0:  0.9375rem;
@@ -92,13 +93,12 @@ a { color: var(--prussian); }
 }
 .masthead h1 {
   margin: var(--space-1) 0 0;
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-title);
+  font-weight: 500;
+  letter-spacing: .02em;
   font-size: var(--step-4);
   line-height: 1;
 }
-.masthead__sub { margin: var(--space-2) 0 0; color: var(--ink-soft); font-size: var(--step-1); }
-.masthead__note { margin: 0; font-size: 1.75rem; transform: rotate(-2deg); }
 
 /* ---------- layout ---------- */
 .layout {
@@ -178,7 +178,7 @@ a { color: var(--prussian); }
   stroke-linejoin: round;
   pointer-events: none;
 }
-.label--origin { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+.label--origin { font-family: var(--font-display); font-weight: 500; font-size: 17px; }
 .label--muted { fill: var(--ink-soft); }
 
 .inset-box { fill: var(--paper-deep); stroke: var(--coast); stroke-width: 1; }
@@ -196,13 +196,15 @@ a { color: var(--prussian); }
 .tooltip strong { display: block; font-weight: var(--text-weight); color: var(--chrome); }
 
 /* ---------- side panel ---------- */
-.periods { border: 0; margin: 0; padding: var(--space-5) var(--space-5) var(--space-3); }
-.periods legend { padding: 0; margin-bottom: var(--space-3); }
+/* top padding lines the label up with the map legend on the left */
+.periods { border: 0; margin: 0; padding: 19px var(--space-5) var(--space-3); }
+.periods legend { float: left; width: 100%; padding: 0; margin: 0 0 var(--space-3); }
+.periods legend + * { clear: both; }
 .period-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .period-chips .chip span { opacity: .7; margin-left: 4px; }
 
 .summary { padding: var(--space-3) var(--space-5) var(--space-4); border-bottom: var(--rule); }
-.summary__line { margin: 0; font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; line-height: 1.15; }
+.summary__line { margin: 0; font-family: var(--font-display); font-size: var(--step-2); font-weight: 500; line-height: 1.15; }
 .summary__stats { margin: var(--space-2) 0 0; color: var(--ink-soft); font-size: var(--step--1); }
 .clear-museum {
   margin-top: var(--space-3);
@@ -232,7 +234,7 @@ a { color: var(--prussian); }
 }
 .painting-list button:hover, .painting-list button.is-hover { background: var(--paper-deep); }
 .painting-list img, .thumb-fallback { width: 56px; height: 56px; object-fit: cover; background: var(--land); }
-.painting-list .t { display: block; font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; line-height: 1.15; }
+.painting-list .t { display: block; font-family: var(--font-display); font-size: var(--step-1); font-weight: 500; line-height: 1.15; }
 .painting-list .m { display: block; font-size: var(--step--1); color: var(--ink-soft); }
 
 /* ---------- detail dialog ---------- */
@@ -272,7 +274,7 @@ a { color: var(--prussian); }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
   background: var(--paper-deep); text-align: center; padding: var(--space-5);
 }
-.frame__empty .hand { font-size: 1.75rem; margin: 0; }
+.frame__empty .hand { font-size: 1.1rem; margin: 0; }
 .frame__range, .frame__handle { display: none; }
 
 .frame[data-mode="now"] .frame__then { opacity: 0; }
@@ -299,13 +301,13 @@ a { color: var(--prussian); }
 
 .detail__credit { font-size: var(--step--1); color: var(--ink-soft); line-height: 1.4; }
 .detail__text { display: flex; flex-direction: column; min-width: 0; padding-top: var(--space-6); }
-.detail__text h2 { margin: var(--space-2) 0 var(--space-5); font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; line-height: 1.05; }
+.detail__text h2 { margin: var(--space-2) 0 var(--space-5); font-family: var(--font-display); font-size: var(--step-3); font-weight: 500; line-height: 1.05; }
 .journey { margin: 0 0 var(--space-5); border-top: var(--rule); }
-.journey div { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: var(--rule); }
-.journey dt { font-size: var(--step--1); color: var(--ink-soft); }
+.journey div { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-3); align-items: baseline; padding: var(--space-3) 0; border-bottom: var(--rule); }
+.journey dt { font-size: var(--step-0); color: var(--ink-soft); }
 .journey dd { margin: 0; font-weight: var(--text-weight); }
 .detail__note { margin: 0 0 var(--space-3); font-size: var(--step-1); color: var(--ink-soft); }
-.detail__now { margin: 0 0 var(--space-4); font-size: 1.4rem; line-height: 1.2; }
+.detail__now { margin: 0 0 var(--space-4); font-size: 1.05rem; line-height: 1.5; }
 .detail__nav { margin-top: auto; display: flex; gap: var(--space-2); }
 
 /* ---------- footer ---------- */
@@ -315,7 +317,6 @@ a { color: var(--prussian); }
 /* ---------- small screens ---------- */
 @media (max-width: 900px) {
   .masthead { flex-direction: column; align-items: flex-start; padding: var(--space-4); }
-  .masthead__note { display: none; }
   .masthead h1 { font-size: var(--step-3); }
   .layout { grid-template-columns: 1fr; }
   .map-panel { border-right: 0; border-bottom: var(--rule); }
