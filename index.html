@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vincent’s Atlas — Where Van Gogh’s paintings went</title>
+  <meta name="description" content="An interactive atlas that traces each Van Gogh painting from the place it was made to the museum where it hangs today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead__title">
+      <p class="eyebrow">An atlas of 37 journeys</p>
+      <h1>Vincent’s Atlas</h1>
+      <p class="masthead__sub">Where each Van Gogh painting was made — and where it hangs today.</p>
+    </div>
+    <p class="masthead__note hand" aria-hidden="true">from a village field to a museum wall</p>
+  </header>
+
+  <main class="layout">
+    <section class="map-panel" aria-label="Map of painting journeys">
+      <div class="map-toolbar">
+        <div class="view-buttons" role="group" aria-label="Map view">
+          <button type="button" class="chip" data-view="all" aria-pressed="true">Whole journey</button>
+          <button type="button" class="chip" data-view="europe" aria-pressed="false">Europe</button>
+          <button type="button" class="chip" data-view="america" aria-pressed="false">North America</button>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="legend__dot legend__dot--origin"></span>Where it was painted</li>
+          <li><span class="legend__dot legend__dot--museum"></span>Where it hangs today</li>
+        </ul>
+      </div>
+      <div class="map-wrap">
+        <svg id="map" role="img" aria-labelledby="map-desc"></svg>
+        <p id="map-desc" class="visually-hidden">Curved lines connect the towns where Van Gogh painted to the museums that hold the paintings today. Use the list to explore each painting.</p>
+        <div id="tooltip" class="tooltip" role="status" hidden></div>
+        <p class="map-hint">Scroll or pinch to zoom · drag to move · click a line or dot</p>
+      </div>
+    </section>
+
+    <aside class="side-panel" aria-label="Filters and painting list">
+      <fieldset class="periods">
+        <legend class="eyebrow">Filter by period</legend>
+        <div id="period-chips" class="period-chips"></div>
+      </fieldset>
+
+      <div class="summary" aria-live="polite">
+        <p id="summary-line" class="summary__line"></p>
+        <p id="summary-stats" class="summary__stats"></p>
+        <button type="button" id="clear-museum" class="clear-museum" hidden></button>
+        <div class="progress">
+          <div class="progress__track" aria-hidden="true"><span id="progress-bar" class="progress__bar"></span></div>
+          <p class="progress__row">
+            <span id="progress-text" class="progress__text"></span>
+            <button type="button" id="reset-seen" class="reset-seen" hidden>Reset trail</button>
+          </p>
+        </div>
+      </div>
+
+      <ol id="painting-list" class="painting-list"></ol>
+    </aside>
+  </main>
+
+  <dialog id="detail" class="detail" aria-labelledby="detail-title">
+    <div class="detail__inner">
+      <button type="button" class="detail__close" id="detail-close" aria-label="Close">×</button>
+
+      <figure class="detail__figure">
+        <div class="mode-switch" role="group" aria-label="Then and now">
+          <button type="button" class="chip" data-mode="then" aria-pressed="true">Painting</button>
+          <button type="button" class="chip" data-mode="compare" aria-pressed="false">Compare</button>
+          <button type="button" class="chip" data-mode="now" aria-pressed="false">Today</button>
+        </div>
+        <div class="frame" id="frame" data-mode="then">
+          <img id="img-then" class="frame__then" alt="">
+          <div class="frame__now" id="now-layer">
+            <img id="img-now" alt="">
+          </div>
+          <div class="frame__empty" id="now-empty">
+            <p class="hand">No photo of this spot yet</p>
+            <a id="now-maps" target="_blank" rel="noopener">See the place on Google Maps →</a>
+          </div>
+          <input type="range" id="compare-range" class="frame__range" min="0" max="100" value="50" aria-label="Move to compare the painting and the place today">
+          <span class="frame__handle" aria-hidden="true"></span>
+        </div>
+        <figcaption id="detail-credit" class="detail__credit"></figcaption>
+      </figure>
+
+      <div class="detail__text">
+        <p id="detail-date" class="eyebrow"></p>
+        <h2 id="detail-title"></h2>
+        <dl class="journey">
+          <div><dt>Painted in</dt><dd id="detail-from"></dd></div>
+          <div><dt>Hangs today in</dt><dd id="detail-to"></dd></div>
+          <div><dt>Distance travelled</dt><dd id="detail-km"></dd></div>
+        </dl>
+        <p id="detail-note" class="detail__note"></p>
+        <p id="detail-now-caption" class="detail__now hand"></p>
+        <nav class="detail__nav" aria-label="Other paintings">
+          <button type="button" id="prev" class="chip">← Previous</button>
+          <button type="button" id="next" class="chip">Next →</button>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="colophon">
+    <p>Nahyun Kim · Network Media final project, 2026 · Painting images: public domain, via Wikimedia Commons. Photos of places: their authors, under the licences shown. Map data: Natural Earth via world-atlas.</p>
+  </footer>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
