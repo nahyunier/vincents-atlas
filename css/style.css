@@ -1,3 +1,12 @@
+/* Pretendard Light, served from this site (fonts/, SIL Open Font License) */
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url(../fonts/Pretendard-Light.woff2) format('woff2');
+}
+
 /* ==========================================================
    Vincent’s Atlas — design tokens
    Paper and ink for the base; only the paintings are loud.
@@ -17,7 +26,8 @@
 
   /* type */
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-text:    'DM Sans', Arial, sans-serif;
+  --font-text:    'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;
+  --text-weight:  300;   /* Pretendard Light */
   --font-hand:    'Caveat', 'Brush Script MT', cursive;
 
   --step--1: 0.8125rem;
@@ -46,6 +56,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-text);
+  font-weight: var(--text-weight);
   font-size: var(--step-0);
   line-height: 1.5;
   min-height: 100vh;
@@ -63,7 +74,7 @@ a { color: var(--prussian); }
 .eyebrow {
   margin: 0;
   font-size: var(--step--1);
-  font-weight: 600;
+  font-weight: var(--text-weight);
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--prussian);
@@ -182,7 +193,7 @@ a { color: var(--prussian); }
   border-radius: 4px;
   box-shadow: 0 6px 18px rgba(19,33,59,.25);
 }
-.tooltip strong { display: block; font-weight: 600; color: var(--chrome); }
+.tooltip strong { display: block; font-weight: var(--text-weight); color: var(--chrome); }
 
 /* ---------- side panel ---------- */
 .periods { border: 0; margin: 0; padding: var(--space-5) var(--space-5) var(--space-3); }
@@ -208,7 +219,7 @@ a { color: var(--prussian); }
 
 /* seen journeys are inked over the pencil line */
 .route.is-seen:not(.is-selected):not(.is-hover) { stroke: var(--coast); stroke-dasharray: none; stroke-width: 1.6; }
-.seen-mark { display: none; font-size: var(--step--1); font-weight: 600; color: var(--prussian); }
+.seen-mark { display: none; font-size: var(--step--1); font-weight: var(--text-weight); color: var(--prussian); }
 .painting-list button.is-seen .seen-mark { display: block; }
 .painting-list button.is-seen img { box-shadow: 0 0 0 2px var(--chrome); }
 
@@ -292,7 +303,7 @@ a { color: var(--prussian); }
 .journey { margin: 0 0 var(--space-5); border-top: var(--rule); }
 .journey div { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: var(--rule); }
 .journey dt { font-size: var(--step--1); color: var(--ink-soft); }
-.journey dd { margin: 0; font-weight: 500; }
+.journey dd { margin: 0; font-weight: var(--text-weight); }
 .detail__note { margin: 0 0 var(--space-3); font-size: var(--step-1); color: var(--ink-soft); }
 .detail__now { margin: 0 0 var(--space-4); font-size: 1.4rem; line-height: 1.2; }
 .detail__nav { margin-top: auto; display: flex; gap: var(--space-2); }

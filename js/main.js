@@ -39,7 +39,6 @@
     distance: km(places[p.place], museums[p.museum]),
   }));
   const periodOf = Object.fromEntries(periods.map((p) => [p.id, p]));
-  document.querySelector(".masthead .eyebrow").textContent = `An atlas of ${paintings.length} journeys`;
 
   // if a picture cannot load, say so instead of showing a broken image
   ["#img-then", "#img-now"].forEach((sel) => {

@@ -43,4 +43,4 @@ To add a painting, add one entry to `data/paintings.json`. Its `image` is a file
 - Painting images: public domain, loaded from Wikimedia Commons.
 - Photos of places: by their authors under the CC licences shown in the detail view, from Wikimedia Commons.
 - Map data: Natural Earth via `world-atlas` (ISC). Libraries: D3 (ISC), topojson-client (ISC).
-- Fonts: Cormorant Garamond, DM Sans and Caveat from Google Fonts.
+- Fonts: Pretendard Light (SIL OFL, included in `fonts/`), Cormorant Garamond and Caveat from Google Fonts.
