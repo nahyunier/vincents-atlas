@@ -429,7 +429,7 @@
     document.querySelector('[data-mode="compare"]').disabled = !hasNow;
 
     let credit = `Painting: <a href="${commonsPage(p.image)}" target="_blank" rel="noopener">public domain, via Wikimedia Commons</a>.`;
-    if (hasNow) credit += ` Photo: ${p.now.author}, <a href="${commonsPage(p.now.file)}" target="_blank" rel="noopener">${p.now.license}, via Wikimedia Commons</a>.`;
+    if (hasNow) credit += `<br>Photo: ${p.now.author}, <a href="${commonsPage(p.now.file)}" target="_blank" rel="noopener">${p.now.license}, via Wikimedia Commons</a>.`;
     $("#detail-credit").innerHTML = credit;
 
     setMode("then");
