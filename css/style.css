@@ -6,6 +6,13 @@
   font-display: swap;
   src: url(../fonts/Pretendard-Light.woff2) format('woff2');
 }
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url(../fonts/Pretendard-SemiBold.woff2) format('woff2');
+}
 
 /* ==========================================================
    Vincent’s Atlas — design tokens
@@ -201,10 +208,24 @@ a { color: var(--prussian); }
 .periods legend { float: left; width: 100%; padding: 0; margin: 0 0 var(--space-3); }
 .periods legend + * { clear: both; }
 .period-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.period-chips .chip span { opacity: .7; margin-left: 4px; }
+/* period filter drawn as a timeline: a dot per period, the chosen one in chrome yellow */
+.period-chips { flex-direction: column; gap: 0; margin-left: 6px; border-left: 1px solid var(--pencil); }
+.period-chips .chip {
+  position: relative; display: flex; justify-content: space-between; align-items: baseline;
+  width: 100%; padding: 7px 0 7px 22px; border: 0; border-radius: 0;
+  background: none; color: var(--ink); text-align: left; font-size: .95rem;
+}
+.period-chips .chip::before {
+  content: ""; position: absolute; left: -6px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px;
+  border-radius: 50%; background: var(--paper); border: 1px solid var(--pencil); transition: background .2s, border-color .2s;
+}
+.period-chips .chip:hover { color: var(--ink); }
+.period-chips .chip[aria-pressed="true"] { background: none; color: var(--ink); font-weight: 600; }
+.period-chips .chip[aria-pressed="true"]::before { background: var(--chrome); border-color: #C9952A; }
+.period-chips .chip span { color: var(--ink-soft); font-size: .85rem; }
 
 .summary { padding: var(--space-3) var(--space-5) var(--space-4); border-bottom: var(--rule); }
-.summary__line { margin: 0; font-family: var(--font-display); font-size: var(--step-2); font-weight: 500; line-height: 1.15; }
+.summary__line { margin: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; line-height: 1.15; white-space: pre-line; }
 .summary__stats { margin: var(--space-2) 0 0; color: var(--ink-soft); font-size: var(--step--1); }
 .clear-museum {
   margin-top: var(--space-3);

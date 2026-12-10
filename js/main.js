@@ -282,11 +282,11 @@
   /* ---------- side panel ---------- */
   const chipBox = $("#period-chips");
   function renderChips() {
-    const all = [{ id: null, label: "All", years: "1885–90" }, ...periods];
+    const all = [{ id: null, label: "All", years: "" }, ...periods];
     d3.select(chipBox).selectAll("button").data(all)
       .join("button").attr("type", "button").attr("class", "chip")
       .attr("aria-pressed", (d) => String(state.period === d.id))
-      .html((d) => `${d.label}<span>${d.years}</span>`)
+      .html((d) => `${d.label}${d.years ? `<span>${d.years}</span>` : ""}`)
       .on("click", (e, d) => setPeriod(d.id));
   }
 
@@ -302,9 +302,9 @@
       line = `${m.name}, ${m.city}: ${plural(vis.length, "painting")} from ${[...towns].join(", ")}`;
     } else if (state.period) {
       const per = periodOf[state.period];
-      line = `Painted in ${per.label}, ${per.years} → now in ${plural(mus.size, "museum")} in ${countries.size} ${countries.size === 1 ? "country" : "countries"}`;
+      line = `Painted in ${per.label}, ${per.years}\nNow in ${plural(mus.size, "museum")} in ${countries.size} ${countries.size === 1 ? "country" : "countries"}`;
     } else {
-      line = `${vis.length} paintings from 6 towns → now in ${mus.size} museums in ${countries.size} countries`;
+      line = `${vis.length} paintings from 6 towns\nNow in ${mus.size} museums in ${countries.size} countries`;
     }
     $("#summary-line").textContent = line;
     $("#summary-stats").textContent = vis.length
