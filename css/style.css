@@ -30,6 +30,7 @@
   --prussian:     #1E3A66;   /* selected journey */
   --prussian-deep:#13213B;
   --chrome:       #E2AE3A;   /* places of creation */
+  --chrome-deep:  #C9952A;   /* outline of the yellow dots */
 
   /* type */
   --font-title:   'Cinzel', Georgia, serif;          /* site title */
@@ -171,7 +172,7 @@ a { color: var(--prussian); }
 .route.is-selected { stroke: var(--prussian); stroke-dasharray: none; stroke-width: 3.2; opacity: 1; }
 .route-hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
 
-.origin { fill: var(--chrome); stroke: var(--ink); stroke-width: 1; cursor: pointer; }
+.origin { fill: var(--chrome); stroke: var(--chrome-deep); stroke-width: 1; cursor: pointer; }
 .museum { fill: var(--ink); cursor: pointer; }
 .museum.is-active { fill: var(--prussian); }
 .marker-dim { opacity: .2; }
@@ -221,12 +222,15 @@ a { color: var(--prussian); }
 }
 .period-chips .chip:hover { color: var(--ink); }
 .period-chips .chip[aria-pressed="true"] { background: none; color: var(--ink); font-weight: 600; }
-.period-chips .chip[aria-pressed="true"]::before { background: var(--chrome); border-color: #C9952A; }
+.period-chips .chip[aria-pressed="true"]::before { background: var(--chrome); border-color: var(--chrome-deep); }
 .period-chips .chip span { color: var(--ink-soft); font-size: .85rem; }
 
 .summary { padding: var(--space-3) var(--space-5) var(--space-4); border-bottom: var(--rule); }
 .summary__line { margin: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; line-height: 1.15; white-space: pre-line; }
-.summary__stats { margin: var(--space-2) 0 0; color: var(--ink-soft); font-size: var(--step--1); }
+.summary__stats { display: flex; gap: var(--space-6); margin: var(--space-3) 0 0; color: var(--ink-soft); font-size: var(--step--1); }
+.stat { display: flex; flex-direction: column; min-width: 0; }
+.stat__num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+.stat__label { margin-top: 2px; }
 .clear-museum {
   margin-top: var(--space-3);
   border: 0; background: var(--paper-deep); padding: 4px 10px; border-radius: 4px;
@@ -241,7 +245,7 @@ a { color: var(--prussian); }
 .reset-seen { border: 0; background: none; padding: 0; font-size: var(--step--1); color: var(--prussian); text-decoration: underline; cursor: pointer; white-space: nowrap; }
 
 /* seen journeys are inked over the pencil line */
-.route.is-seen:not(.is-selected):not(.is-hover) { stroke: var(--coast); stroke-dasharray: none; stroke-width: 1.6; }
+.route.is-seen:not(.is-selected):not(.is-hover) { stroke: var(--coast); stroke-dasharray: none; stroke-width: 1.2; }
 .seen-mark { display: none; font-size: var(--step--1); font-weight: var(--text-weight); color: var(--prussian); }
 .painting-list button.is-seen .seen-mark { display: block; }
 .painting-list button.is-seen img { box-shadow: 0 0 0 2px var(--chrome); }

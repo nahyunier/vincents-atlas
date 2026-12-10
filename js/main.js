@@ -307,9 +307,21 @@
       line = `${vis.length} paintings from 6 towns\nNow in ${mus.size} museums in ${countries.size} countries`;
     }
     $("#summary-line").textContent = line;
-    $("#summary-stats").textContent = vis.length
-      ? `Together they travelled ${fmt.format(total)} km · farthest: ${d3.greatest(vis, (p) => p.distance).title} (${fmt.format(d3.max(vis, (p) => p.distance))} km)`
-      : "";
+    // two big figures: total distance and the farthest painting
+    const statsBox = $("#summary-stats");
+    statsBox.replaceChildren();
+    if (vis.length) {
+      const far = d3.greatest(vis, (p) => p.distance);
+      [[`${fmt.format(total)} km`, "travelled in total"], [`${fmt.format(far.distance)} km`, `farthest · ${far.title}`]]
+        .forEach(([num, label]) => {
+          const stat = document.createElement("span");
+          stat.className = "stat";
+          const n = document.createElement("span"); n.className = "stat__num"; n.textContent = num;
+          const l = document.createElement("span"); l.className = "stat__label"; l.textContent = label;
+          stat.append(n, l);
+          statsBox.append(stat);
+        });
+    }
     const seenCount = paintings.filter((p) => seen.has(p.id)).length;
     $("#progress-text").textContent = seenCount
       ? `You have seen ${seenCount} of ${paintings.length} paintings`
@@ -352,6 +364,7 @@
 
   function setPeriod(id) {
     state.period = id; state.museum = null;
+    state.selected = null;   // a new filter clears the last selected journey
     if (id) store.set(KEY_PERIOD, id); else store.remove(KEY_PERIOD);
     render();
   }
